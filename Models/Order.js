@@ -1,6 +1,6 @@
-const mongoose = require("mongoose");
+import { model } from "mongoose";
 
-const Order = mongoose.model("Order", {
+const Order = model("Order", {
     products: [ 
         {
             name: String,
@@ -15,4 +15,4 @@ const Order = mongoose.model("Order", {
     },
 });
 
-module.exports = Order;
+export default Order;

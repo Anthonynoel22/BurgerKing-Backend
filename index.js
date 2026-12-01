@@ -11,6 +11,18 @@ app.use(
     cors()
 );
 
+const userRoutes = require("./Routes/user").default;
+const orderRoutes = require("./Routes/order").default;
+const productsRoutes = require("./Routes/product").default;
+
+app.use(userRoutes);
+app.use(orderRoutes);
+app.use(productsRoutes);
+
+app.listen("*", (req, res) => {
+    return res.status(404).json("This page doesn't exist");
+});
+
 app.listen(port, () => {
-    console.log(`🚀 Serveur lancé sur http://localhost:${port}`);
+    console.log(`Server has started http://localhost:${port}`);
 });

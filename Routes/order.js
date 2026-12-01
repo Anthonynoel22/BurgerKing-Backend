@@ -1,8 +1,8 @@
 // Importation des modules nécessaires
 const express = ("express");
-const Order = require("../Models/Order");
+import Order, { findOne, find, findById, findByIdAndUpdate, deleteMany } from "../Models/Order";
 const router = express.Router();
-const isAuthenticated = require("../middleware/isAuthenticated");
+import isAuthenticated from "../middleware/isAuthenticated";
 
 // Route pour créer une nouvelle commande 
 router.post("/order", async (req, res) => {
@@ -17,7 +17,7 @@ router.post("/order", async (req, res) => {
         }
 
         // Récupération du dernier numéro de commande
-        const lastOrder = await Order.findOne().sort({ orderNumber: -1});
+        const lastOrder = await findOne().sort({ orderNumber: -1});
         const newOrderNumber = lastOrder ? lastOrder.orderNumber + 1 : 1;
 
         // Création de la nouvelle commande
@@ -43,7 +43,7 @@ router.post("/order", async (req, res) => {
 // Route pour récupérer toutes les commandes
 router.get("/orders", isAuthenticated, async (req, res) => {
     try {
-        const orders = await Order.find({}); // Récupération des commandes
+        const orders = await find({}); // Récupération des commandes
 
         if (orders.length === 0) {
             return res
@@ -65,7 +65,7 @@ router.get("/order/:id", async (req, res) => {
     try {
         const { id } = req.params;
 
-        const order = await Order.findById(id); // Recherche de la commande par ID
+        const order = await findById(id); // Recherche de la commande par ID
 
         if (!order) {
             return res
@@ -94,7 +94,7 @@ router.put("/order/:id", isAuthenticated, async (req, res) => {
         }
 
         // Mise à jour de la  commande
-        const order = await Order.findByIdAndUpdate(
+        const order = await findByIdAndUpdate(
             id,
             { status: status },
             {new: true }
@@ -119,7 +119,7 @@ router.put("/order/:id", isAuthenticated, async (req, res) => {
 router.delete("/orders/completed", isAuthenticated, async (req, res) => {
     try {
         // Suppression des commandes terminées 
-        const result = await Order.deleteMany({ status: Terminée });
+        const result = await deleteMany({ status: Terminée });
 
         if (result.deletedCount === 0) {
             return res
@@ -138,4 +138,4 @@ router.delete("/orders/completed", isAuthenticated, async (req, res) => {
 });
 
 // Exportation du routeur
-module.exports = router;
+export default router;

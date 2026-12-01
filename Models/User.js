@@ -1,9 +1,9 @@
-const mongoose = require("mongoose");
+import { model } from "mongoose";
 
-const User = mongoose.model("User", {
+const User = model("User", {
     username: String,
     token: String,
     hash: String,
 });
 
-module.exports = User;
+export default User;

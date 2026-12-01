@@ -1,13 +1,13 @@
 // Importation d'Express et création d'un routeur express
-const express = require("express");
-const router = express.Router();
+import { Router } from "express";
+const router = Router();
 
 // Importation des données des produits 
-const products = require("../data/products.json");
+import products from "../data/products.json";
 
 // Route pour récupérer tous les produits 
 router.get("/products", (req, res) => {
     return res.json(products); // Retoune les données des produits au format JSON
 });
 
-module.exports = router;
+export default router;

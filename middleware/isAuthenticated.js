@@ -1,5 +1,5 @@
 // Import du modèle USER
-const User = require("../Models/User");
+import User from "../Models/User";
 
 // Middleware d'authendification
 const isAuthenticated = async (req, res, next) => {
@@ -27,4 +27,4 @@ const isAuthenticated = async (req, res, next) => {
     }
 };
 
-module.exports = isAuthenticated;
+export default isAuthenticated;
