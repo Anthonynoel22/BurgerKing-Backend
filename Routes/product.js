@@ -3,7 +3,7 @@ import { Router } from "express";
 const router = Router();
 
 // Importation des données des produits 
-import products from "../data/products.json";
+import products from "../data/products.json" with { type: "json" };
 
 // Route pour récupérer tous les produits 
 router.get("/products", (req, res) => {

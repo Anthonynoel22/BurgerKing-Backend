@@ -1,5 +1,5 @@
 // Import du modèle USER
-import User from "../Models/User";
+import User from "../Models/User.js";
 
 // Middleware d'authendification
 const isAuthenticated = async (req, res, next) => {

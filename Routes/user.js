@@ -7,7 +7,7 @@ import { hash as _hash, compare } from "bcrypt";
 const router = Router();
 
 // Importation du modèle utilisateur
-import User from "../Models/User";
+import User from "../Models/User.js";
 
 // Route pour l'inscription d'un nouvel utilisateur 
 router.post("/user/signup", async (req, res,) => {

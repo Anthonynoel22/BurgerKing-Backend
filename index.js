@@ -1,27 +1,36 @@
-const express = require("express");
-const cors = require("cors");
+import "dotenv/config";
+import express from "express";
+import cors from "cors";
+import mongoose from "mongoose";
 
-require("dotenv").config();
-const mongoose = require("mongoose");
+import userRoutes from "./Routes/user.js";
+import orderRoutes from "./Routes/order.js";
+import productsRoutes from "./Routes/product.js";
 
 const app = express();
 const port = process.env.PORT || 5173;
-app.use(express.json());
-app.use(
-    cors()
-);
 
-const userRoutes = require("./Routes/user").default;
-const orderRoutes = require("./Routes/order").default;
-const productsRoutes = require("./Routes/product").default;
+app.use(express.json());
+app.use(cors());
 
 app.use(userRoutes);
 app.use(orderRoutes);
 app.use(productsRoutes);
 
-app.listen("*", (req, res) => {
-    return res.status(404).json("This page doesn't exist");
+try {
+    await mongoose.connect(process.env.MONGODB_URI, {
+        dbName: "burgerking",
+    });
+    console.log("MongoDB connected");
+} catch (error) {
+    console.error("Error MongoDB :", error.message);
+    process.exit(1);
+}
+
+app.get("/", (req, res) => {
+    res.send("Bienvenue sur BurgerKing!");
 });
+
 
 app.listen(port, () => {
     console.log(`Server has started http://localhost:${port}`);
