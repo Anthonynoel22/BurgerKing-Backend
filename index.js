@@ -8,7 +8,7 @@ import orderRoutes from "./Routes/order.js";
 import productsRoutes from "./Routes/product.js";
 
 const app = express();
-const port = process.env.PORT || 5173;
+const port = process.env.PORT || 4000;
 
 app.use(express.json());
 app.use(cors());
@@ -27,9 +27,9 @@ try {
     process.exit(1);
 }
 
-app.get("/", (req, res) => {
+/* app.get("/", (req, res) => {
     res.send("Bienvenue sur BurgerKing!");
-});
+}); */
 
 
 app.listen(port, () => {
