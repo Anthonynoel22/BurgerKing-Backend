@@ -1,7 +1,7 @@
 // Importation des packages nécessaires
 import { Router } from "express";
 import uid2 from "uid2";
-import { hash as _hash, compare } from "bcrypt";
+import bcrypt from "bcrypt";
 
 // Initialisation du routeur Express
 const router = Router();
@@ -30,7 +30,7 @@ router.post("/user/signup", async (req, res,) => {
         }
 
         // Génération du hash et du token
-        const hash = await _hash(password, 10);
+        const hash = await bcrypt.hash(password, 10);
         const token = uid2(64);
 
         // Création d'un nouvel utilisateur
@@ -71,7 +71,7 @@ router.post("/user/login", async (req, res) => {
 
         if (isPasswordValid) {
             return res.status(200).json({
-                id: user.id,
+                _id: user._id,
                 token: user.token,
                 username: user.username,
             });
