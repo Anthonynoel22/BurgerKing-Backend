@@ -1,29 +1,24 @@
-// Import du modèle USER
 import User from "../Models/User.js";
 
-// Middleware d'authendification
 const isAuthenticated = async (req, res, next) => {
     try {
-        // Extraction du tokens des headers
-        const token = req.headers.authorization.replace("Bearer", "");
+        const authHeader = req.headers.authorization;
 
-        // Vérification de la présence du token
-        if (req.headers.authorization) {
-            // Recherche de l'utilisateur avec le token
-            const user = await User.findOne({
-                token: token,
-            });
-            if (!user) {
-                return res.status(401).json({ error: "Unauthorized" });
-            } else {
-                req.user = user; // Attache l'utilisateur à la requête
-                return next();
-            }
-        } else {
+        if (!authHeader) {
             return res.status(401).json({ error: "Unauthorized" });
         }
+
+        const token = authHeader.replace("Bearer ", "").trim();
+
+        const user = await User.findOne({ token });
+        if (!user) {
+            return res.status(401).json({ error: "Unauthorized" });
+        }
+
+        req.user = user;
+        return next();
     } catch (error) {
-        res.status(500).json({ message: error.message }); // Erreur serveur
+        return res.status(500).json({ message: error.message });
     }
 };
 
