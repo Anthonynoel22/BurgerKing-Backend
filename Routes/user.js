@@ -67,7 +67,7 @@ router.post("/user/login", async (req, res) => {
         }
 
         // Vérification du mot de passe
-        const isPasswordValid = await compare(password, user.hash);
+        const isPasswordValid = await bcrypt.compare(password, user.hash);
 
         if (isPasswordValid) {
             return res.status(200).json({

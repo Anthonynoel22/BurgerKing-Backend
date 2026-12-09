@@ -27,9 +27,7 @@ try {
     process.exit(1);
 }
 
-/* app.get("/", (req, res) => {
-    res.send("Bienvenue sur BurgerKing!");
-}); */
+
 
 
 app.listen(port, () => {
