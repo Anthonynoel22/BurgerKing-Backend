@@ -1,4 +1,4 @@
-import express, { Router } from "express";
+import express from "express";
 import Order from "../Models/Order.js";
 import isAuthenticated from "../middleware/isAuthenticated.js";
 
@@ -92,7 +92,7 @@ router.put("/order/:id", isAuthenticated, async (req, res) => {
         const order = await Order.findByIdAndUpdate(
             id,
             { status: status },
-            { new: true },
+            { returnDocument: "after" },
         );
 
         if (!order) {
